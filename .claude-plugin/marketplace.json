@@ -1,0 +1,6 @@
+{
+  "name": "devdaily",
+  "description": "Read-only GitHub standup brief and worklog commands for Claude Code.",
+  "owner": { "name": "devdaily maintainers" },
+  "plugins": [{ "name": "devdaily", "source": "./" }]
+}

@@ -1,0 +1,5 @@
+{
+  "name": "devdaily",
+  "version": "0.1.0",
+  "description": "Daily GitHub helpers over the GitHub MCP server: /standup morning brief and /worklog activity summary (read-only)."
+}
