@@ -41,7 +41,7 @@ Both commands are **read-only**. devdaily never comments, merges, or changes any
 At the prompt of a Claude Code terminal session:
 
 ```
-/plugin install devdaily --marketplace <owner>/<repo>
+/plugin install devdaily --marketplace Iamaksingh/devdaily-plugin
 ```
 
 Answer `y` to add the marketplace, then press Enter to install at user scope.
@@ -49,18 +49,18 @@ Answer `y` to add the marketplace, then press Enter to install at user scope.
 Or from a shell:
 
 ```bash
-claude plugin install devdaily --marketplace <owner>/<repo>
+claude plugin install devdaily --marketplace Iamaksingh/devdaily-plugin
 ```
 
-In the **desktop app**, click **+** next to the prompt box, choose **Plugins**, then **Add marketplace**, enter `<owner>/<repo>`, and then choose **Add plugin**.
+In the **desktop app**, click **+** next to the prompt box, choose **Plugins**, then **Add marketplace**, enter `Iamaksingh/devdaily-plugin`, and then choose **Add plugin**.
 
 > If this repository is private, you can install only if you have read access to it and your machine already has a git credential for github.com (an SSH key, or `gh auth login` followed by `gh auth setup-git`).
 
 ### From a local clone (for development)
 
 ```bash
-git clone https://github.com/<owner>/<repo>.git
-claude --plugin-dir ./<repo>
+git clone https://github.com/Iamaksingh/devdaily-plugin.git
+claude --plugin-dir ./devdaily-plugin
 ```
 
 ## Configuration
