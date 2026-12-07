@@ -204,7 +204,7 @@ The searches behind each section:
 
 | Section | GitHub search |
 |---|---|
-| Waiting for my review | `is:pr is:open review-requested:@me archived:false` |
+| Waiting for my review | `is:pr is:open user-review-requested:@me -is:draft -author:app/dependabot -author:app/renovate`, oldest first, ⏰ if over 2 days old. Team requests are shown as a count. |
 | My open PRs | `is:pr is:open author:@me archived:false` |
 | Assigned issues | `is:issue is:open assignee:@me archived:false` |
 | PRs merged (worklog) | `is:pr author:@me merged:START..END` |

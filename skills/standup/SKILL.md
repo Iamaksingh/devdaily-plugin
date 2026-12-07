@@ -18,7 +18,8 @@ Optional scope from the user: `$ARGUMENTS` (for example `org:acme` or `repo:acme
 ## 2. Gather (run independent calls in parallel)
 | Section | Query or tool |
 |---|---|
-| Waiting for my review | `is:pr is:open review-requested:@me archived:false` |
+| Waiting for my review (direct) | `is:pr is:open user-review-requested:@me -is:draft -author:app/dependabot -author:app/renovate archived:false` |
+| Waiting for my review (via team) | `is:pr is:open review-requested:@me -is:draft -author:app/dependabot -author:app/renovate archived:false`, minus the direct ones (count only) |
 | My open PRs | `is:pr is:open author:@me archived:false` |
 | Assigned to me | `is:issue is:open assignee:@me archived:false`, sorted by recently updated |
 | What I did yesterday | `author:@me` PRs and issues updated in the window, plus `reviewed-by:@me -author:@me` in the window |
@@ -30,6 +31,8 @@ For **each of my open PRs** (at most 10, most recently updated first), get:
 
 Cap every list at 10 items and say how many more there are.
 
+Review requests: list direct requests **oldest first** (by when the review was requested, or by PR creation date if that isn't available), and mark any that have waited more than 2 days with ⏰. Draft PRs and PRs from bots are left out. Include them only if the user asks, for example with "include drafts" or "include bots" in `$ARGUMENTS`.
+
 ## 3. Output
 Use this exact layout. Every PR or issue is a markdown link: `[repo#123 title](url)`.
 
@@ -40,7 +43,9 @@ Use this exact layout. Every PR or issue is a markdown link: `[repo#123 title](u
 1. <the most urgent item and why — failing CI or changes requested on my PR come first, then review requests older than 1 day, then new assigned issues>
 
 ### 👀 Waiting for my review (N)
-- [repo#123 title](url) — by @author, waiting 2d
+- ⏰ [repo#120 title](url) — by @author, waiting 4d
+- [repo#123 title](url) — by @author, waiting 1d
+- + M more requested from your teams
 
 ### 📬 My PRs (N)
 - [repo#45 title](url) — ❌ CI failing (lint) · 💬 2 new comments from @x · ✅ approved
